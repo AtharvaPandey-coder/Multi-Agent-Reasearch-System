@@ -32,11 +32,11 @@ if st.button("Run") and question:
         result=st.session_state.agent.invoke(
         {'messages':[{'role':"user",'content':question}]}
         )
-        agent_output=result['messages'][-1].content
+        agent_output=result["messages"][-1].content
         final_answer =summarising_final_answer(question,agent_output)
 
     st.subheader("Answer")
-    st.write(final_answer)
+    st.write(final_answer[0]['text'])
 
     with st.expander("See agent's reasoning"):
         for m in result['messages']:
